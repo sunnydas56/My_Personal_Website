@@ -1,0 +1,134 @@
+
+@keyframes fadeInContent {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.experience-section {
+    padding: 8rem 2rem;
+    background-color: var(--background-color);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.experience-container {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 4rem;
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+}
+
+.experience-tabs {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid var(--border-color);
+    position: relative;
+}
+
+.tab-slider {
+    position: absolute;
+    left: -2px;
+    width: 2px;
+    height: 58px; /* Corresponds to tab item padding + font size */
+    background-color: var(--primary-color);
+    transition: top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 10;
+}
+
+.tab-item {
+    background-color: transparent;
+    border: none;
+    color: var(--text-color-secondary);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    text-align: left;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-item:hover, .tab-item.active {
+    color: var(--primary-color);
+    background-color: rgba(147, 164, 171, 0.05);
+}
+
+.experience-content {
+    position: relative;
+    width: 100%;
+    padding-left: 2rem;
+    min-height: 300px;
+}
+
+.content-panel {
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.content-panel.active {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeInContent 0.6s ease forwards;
+}
+
+.experience-title {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.company-name { color: var(--primary-color); }
+
+.experience-date {
+    font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+    margin-bottom: 2rem;
+}
+
+.experience-description li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 1rem;
+    color: var(--text-color-secondary);
+}
+
+.experience-description li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.experience-description li:hover::before {
+    transform: translateX(5px);
+}
+
+@media (max-width: 600px) {
+    .experience-container { flex-direction: column; }
+    .experience-tabs {
+        flex-direction: row;
+        border-left: none;
+        border-bottom: 2px solid var(--border-color);
+        overflow-x: auto;
+        width: 100%;
+    }
+    .tab-slider { display: none; /* Hide slider on mobile */ }
+    .tab-item.active {
+      border-bottom: 2px solid var(--primary-color);
+      background-color: transparent;
+    }
+    .experience-content { padding: 2rem 0 0 0; }
+    .content-panel { position: relative; left: 0; }
+}

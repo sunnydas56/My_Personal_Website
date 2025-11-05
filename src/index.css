@@ -1,0 +1,41 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #00A8E8; /* A vibrant blue */
+  --secondary-color: #007EA7; /* A darker, complementary blue */
+  --background-color: #1a1a1a; /* A very dark grey for the main background */
+  --surface-color: #2C2C2C; /* A slightly lighter grey for surfaces */
+  --card-color: #383838; /* A dark grey for cards */
+  --border-color: #4A4A4A;
+  --text-color: #F5F5F5; /* A very light grey for high contrast */
+  --text-secondary-color: #BDBDBD; /* A lighter grey for secondary text */
+
+  --font-sans: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
